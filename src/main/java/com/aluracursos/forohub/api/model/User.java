@@ -18,8 +18,10 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
+    @Column(nullable = false, unique = true)
     private String login;
-    private String clave;
+    @Column(nullable = false)
+    private String clave; // Siempre cifrada con BCrypt, nunca el texto original
 
     public User() {
     }
